@@ -8,11 +8,14 @@ O projeto pode ser executado por meio do Docker Compose, que provisiona os servi
 docker compose up --build
 ```
 
-Após a inicialização dos containers:
+Após a inicialização dos containers, o projeto roda nas seguintes portas:
 
 * Frontend: http://localhost
 * Backend/API: http://localhost:3000
 * Swagger: http://localhost:3000/api/docs
+* PostgreSQL: http://localhost:5432
+
+Obs.: antes de iniciar o projeto, verifique se não há outros serviços utilizando as portas 80, 3000 e 5432, para evitar falhas na inicialização dos containers.
 
 ---
 
