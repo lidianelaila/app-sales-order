@@ -12,7 +12,7 @@ Após a inicialização dos containers:
 
 * Frontend: http://localhost
 * Backend/API: http://localhost:3000
-* Swagger: http://localhost:3000/api
+* Swagger: http://localhost:3000/api/docs
 
 ---
 
