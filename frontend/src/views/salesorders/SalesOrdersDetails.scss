@@ -1,0 +1,224 @@
+.sales-order-details {
+  color: var(--cui-body-color);
+
+  .details-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .details-card {
+    border: 1px solid var(--cui-border-color);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+
+  .details-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .muted-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--cui-secondary-color);
+    font-size: 0.875rem;
+  }
+
+  .detail-link {
+    color: var(--cui-primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .status-flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(120px, 1fr));
+    align-items: start;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .status-step {
+    position: relative;
+    display: block;
+    min-width: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0.75rem;
+      left: 1.95rem;
+      right: -0.75rem;
+      height: 1px;
+      background: var(--cui-border-color);
+      transform: translateY(-50%);
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+
+    &.is-done::after {
+      background: var(--cui-success);
+    }
+
+    &.is-active::after {
+      background: linear-gradient(90deg, var(--cui-primary), var(--cui-border-color));
+    }
+  }
+
+  .status-marker {
+    z-index: 1;
+    position: relative;
+    width: 1.55rem;
+    height: 1.55rem;
+    flex: 0 0 1.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid var(--cui-border-color);
+    background: var(--cui-body-bg);
+    color: var(--cui-secondary-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+
+    svg {
+      width: 0.9rem;
+      height: 0.9rem;
+    }
+  }
+
+  .status-step.is-done .status-marker {
+    border-color: var(--cui-success);
+    background: var(--cui-success);
+    color: #fff;
+  }
+
+  .status-step.is-active .status-marker {
+    border-color: var(--cui-primary);
+    background: var(--cui-primary);
+    color: #fff;
+  }
+
+  .status-name {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .status-date {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--cui-secondary-color);
+    font-size: 0.78rem;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+  }
+
+  .info-grid-full {
+    grid-column: 1 / -1;
+  }
+
+  .summary-card {
+    height: fit-content;
+  }
+
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.55rem;
+      bottom: 0.55rem;
+      left: 0.28rem;
+      width: 1px;
+      background: var(--cui-border-color);
+    }
+  }
+
+  .timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8.5rem 1fr auto;
+    gap: 1rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    top: 0.45rem;
+    left: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--cui-success);
+    box-shadow: 0 0 0 3px var(--cui-body-bg);
+  }
+
+  .timeline-item:first-child .timeline-dot {
+    background: var(--cui-primary);
+  }
+
+  .items-table {
+    margin-bottom: 0;
+
+    th {
+      color: var(--cui-secondary-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+  }
+
+  .documents-empty {
+    color: var(--cui-secondary-color);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .sales-order-details {
+    .status-flow {
+      grid-template-columns: repeat(3, minmax(140px, 1fr));
+    }
+
+    .status-step::after {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sales-order-details {
+    .details-topbar,
+    .timeline-item {
+      grid-template-columns: 1fr;
+    }
+
+    .details-topbar {
+      align-items: stretch;
+    }
+
+    .status-flow,
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+      display: block;
+    }
+  }
+}

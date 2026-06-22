@@ -1,0 +1,20 @@
+.step-number {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #6c757d;
+  font-size: 12px;
+}
+
+.nav-link.active .step-number {
+  border-color: #0d6efd;
+  color: #0d6efd;
+}
+
+.nav-link.done .step-number {
+  border-color: #198754;
+  color: #198754;
+}
